@@ -1,0 +1,70 @@
+{
+  "name": "WF_REG_01_CONTEXT_TEXT_CORRIGIDO",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "petwiz/registration/context",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Webhook_Registration_Context"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { valid: true, tutorName: \"Adilson\", phone: \"5511961990182\", phoneMasked: \"(11) *****-0182\", expiresAt: \"2099-12-31T23:59:59\" } }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              },
+              {
+                "name": "Access-Control-Allow-Methods",
+                "value": "GET, POST, OPTIONS"
+              },
+              {
+                "name": "Access-Control-Allow-Headers",
+                "value": "Content-Type, Accept, ngrok-skip-browser-warning"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        260,
+        0
+      ],
+      "name": "Respond_Registration_Context"
+    }
+  ],
+  "connections": {
+    "Webhook_Registration_Context": {
+      "main": [
+        [
+          {
+            "node": "Respond_Registration_Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
